@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFE - Educação Financeira nas Escolas</title>
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            /* NOVA PALETA: AZUL, AMARELO E VERMELHO */
+            --cor-primaria: #0056D2; /* Azul Royal forte [cite: 1] */
+            --cor-secundaria: #FFD700; /* Amarelo Ouro (Mantido) [cite: 2] */
+            --cor-destaque: #E63946; /* Vermelho Vivo [cite: 4] */
+            
+            --cor-texto: #333333;
+            --cor-fundo: #FAFAFA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* --- CABEÇALHO (HEADER) --- */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--cor-primaria);
+            letter-spacing: -1px;
+        }
+
+        .logo span { color: var(--cor-destaque); /* Span agora é vermelho */ }
+
+        .menu-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .menu-links a {
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .menu-links a:hover { color: var(--cor-destaque); /* Hover vermelho */ }
+
+        .btn-cta {
+            background-color: var(--cor-primaria);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            background-color: #0041a3; /* Azul mais escuro no hover */
+        }
+
+        /* --- HERO SECTION (DESTAQUE CALOUROS) --- */
+        .hero {
+            /* Gradiente Azul */
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, #002D62 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .tag-evento {
+            background-color: var(--cor-secundaria);
+            color: black;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        /* --- AS 3 JORNADAS --- */
+        .jornadas {
+            max-width: 1200px;
+            margin: -50px auto 50px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-jornada {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+
+        .card-jornada:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-jornada.explorar { border-color: var(--cor-primaria); /* Azul */ }
+        .card-jornada.aprender { border-color: var(--cor-destaque); /* Vermelho */ }
+        .card-jornada.jogar { border-color: var(--cor-secundaria); /* Amarelo */ }
+
+        .icon-box {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .card-jornada h3 { margin-bottom: 15px; font-size: 1.5rem; }
+        .card-jornada p { color: #666; margin-bottom: 20px; }
+
+        .btn-link {
+            font-weight: bold;
+            text-decoration: underline;
+            color: var(--cor-primaria);
+        }
+
+        /* --- VITRINE DE JOGOS --- */
+        .secao-jogos {
+            padding: 60px 20px;
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .titulo-secao {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--cor-primaria);
+        }
+
+        .subtitulo { margin-bottom: 40px; color: #666; }
+
+        .grid-jogos {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .game-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .game-card:hover { transform: scale(1.02); }
+
+        .game-img {
+            height: 180px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .game-info { padding: 20px; text-align: left; }
+        .game-tag { 
+            font-size: 0.8rem;
+            background: #eee; 
+            padding: 4px 10px; 
+            border-radius: 10px; 
+            margin-bottom: 10px; 
+            display: inline-block;
+        }
+
+        /* --- NOTÍCIAS (CECINE E EVENTOS) --- */
+        .secao-blog {
+            padding: 60px 20px;
+            background-color: #f0f0f5;
+        }
+        
+        .blog-container { max-width: 1200px; margin: 0 auto; }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid var(--cor-destaque); /* Borda Vermelha */
+        }
+
+        /* --- RODAPÉ --- */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: left;
+        }
+
+        .footer-logo { font-size: 24px; font-weight: bold; margin-bottom: 20px; display: block; color: var(--cor-secundaria); }
+        
+        /* RESPONSIVIDADE PARA CELULAR */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .menu-links { display: none; } 
+            .nav-container { justify-content: space-between; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">PROJETO <span>EFE</span></div>
+            <ul class="menu-links">
+                <li><a href="#">Início</a></li>
+                <li><a href="#">Sobre Nós</a></li>
+                <li><a href="#">Jogos</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+            <a href="#" class="btn-cta">Seja um Parceiro</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="tag-evento">Chegou na UFPE agora?</span>
+        <h1>Ei, Calouro! 🎓</h1>
+        <p>A grana tá curta ou você quer investir? Descubra seu perfil financeiro no nosso Quiz exclusivo de recepção.</p>
+        <br>
+        <a href="#" style="background: var(--cor-secundaria); color: black; padding: 15px 40px; border-radius: 50px; font-weight: 900; font-size: 1.1rem; text-decoration: none; box-shadow: 0 10px 20px rgba(0,0,0,0.2);">FAZER O QUIZ AGORA</a>
+    </section>
+
+    <section class="jornadas">
+        <div class="card-jornada explorar">
+            <div class="icon-box">🚀</div>
+            <h3>Explorar o EFE</h3>
+            <p>Conheça nossa história, nossa equipe de extensionistas e como levamos educação financeira para escolas públicas.</p>
+            <a href="#" class="btn-link">Quem somos →</a>
+        </div>
+
+        <div class="card-jornada aprender">
+            <div class="icon-box">💡</div>
+            <h3>Aprender por Temas</h3>
+            <p>Orçamento, investimentos ou Juros? Escolha o que você quer aprender hoje com nossos materiais.</p>
+            <a href="#" class="btn-link" style="color: var(--cor-destaque);">Ver conteúdos →</a>
+        </div>
+
+        <div class="card-jornada jogar">
+            <div class="icon-box">🎲</div>
+            <h3>Nossos Jogos</h3>
+            <p>A vitrine completa dos jogos desenvolvidos no EFE. Baixe tabuleiros, leia as regras e divirta-se.</p>
+            <a href="#" class="btn-link" style="color: #bfa100;">Ver vitrine de jogos →</a>
+        </div>
+    </section>
+
+    <section class="secao-jogos">
+        <h2 class="titulo-secao">Jogar é coisa séria!</h2>
+        <p class="subtitulo">Confira os jogos criados e incubados pelo EFE</p>
+
+        <div class="grid-jogos">
+            <div class="game-card">
+                <div class="game-img" style="background: #fff9c4;">FOTO DO JOGO</div>
+                <div class="game-info">
+                    <span class="game-tag">Tabuleiro</span>
+                    <h4>Jornada do Investidor</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Aprenda a lidar com riscos e retornos neste jogo estratégico.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img" style="background: #bbdefb;">FOTO DO JOGO</div>
+                <div class="game-info">
+                    <span class="game-tag">Digital</span>
+                    <h4>Super Orçamento</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Ajude o personagem a chegar no fim do mês no azul.</p>
+                </div>
+            </div>
+
+            <div class="game-card">
+                <div class="game-img" style="background: #ffcdd2;">FOTO DO JOGO</div>
+                <div class="game-info">
+                    <span class="game-tag">Cartas</span>
+                    <h4>Dívida Zero</h4>
+                    <p style="font-size: 0.9rem; margin-top: 5px;">Uma dinâmica rápida para entender juros compostos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="secao-blog">
+        <div class="blog-container">
+            <h2 class="titulo-secao" style="text-align: left; font-size: 2rem;">Acontece no EFE</h2>
+            <br>
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <small style="color: #888;">27/02/2026</small>
+                    <h3>Oficina CECINE 🔬</h3>
+                    <p>Estamos confirmados na oficina da CECINE! Confira como participar e o que levaremos.</p>
+                </div>
+                <div class="blog-card">
+                    <small style="color: #888;">Evento Passado</small>
+                    <h3>Resumo do Efethon 2025 💻</h3>
+                    <p>Veja como foi nossa maratona de desenvolvimento que criou a base deste site.</p>
+                </div>
+                <div class="blog-card">
+                    <small style="color: #888;">Novidade</small>
+                    <h3>Recepção dos Calouros UFPE 🎉</h3>
+                    <p>O EFE estará presente no campus recebendo os novos alunos. Venha nos dar um oi!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <span class="footer-logo">PROJETO EFE</span>
+                <p>Democratizando a educação financeira nas escolas públicas de Pernambuco.</p>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <p>contato@efe.ufpe.br</p>
+                <p>Recife, PE</p>
+            </div>
+            <div>
+                <h4>Links Rápidos</h4>
+                <p><a href="#">Seja Parceiro</a></p>
+                <p><a href="#">Área do Extensionista</a></p>
+                <p><a href="#">Política de Privacidade</a></p>
+            </div>
+        </div>
+        <br><hr style="opacity: 0.2;"><br>
+        <p style="font-size: 0.8rem;">&copy; 2026 Projeto EFE - UFPE. Desenvolvido com carinho pelos estudantes.</p>
+    </footer>
+
+</body>
+</html>

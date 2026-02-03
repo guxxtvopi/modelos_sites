@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EFE - Educação Financeira nas Escolas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* --- NOVA PALETA: AZUL, VERMELHO E AMARELO --- */
+            
+            /* Azul Escuro (Base / Textos / Footer) */
+            --ka-dark-blue: #001d3d; 
+            
+            /* Vermelho (Ação / Botões / Links) - Substitui o antigo azul claro */
+            --ka-blue: #d90429;
+            --ka-blue-hover: #ef233c;
+            
+            /* Amarelo Pálido (Fundos decorativos) */
+            --ka-light-blue: #fffbe6; 
+            
+            /* Amarelo Ouro (Ícones / Destaques) - Substitui o verde */
+            --ka-green: #ffc300; 
+            
+            --ka-text: #333333;
+            
+            /* Fundo de seções alternadas (Bege/Amarelo muito suave) */
+            --ka-bg-light: #fffdf5; 
+            
+            --ka-white: #ffffff;
+            --spacing-unit: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--ka-text);
+            background-color: var(--ka-white);
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--ka-white);
+            border-bottom: 3px solid var(--ka-green); /* Borda amarela */
+            padding: 12px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--ka-dark-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i { color: var(--ka-green); /* Ícone amarelo */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 700;
+            color: var(--ka-dark-blue);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--ka-blue); /* Hover vermelho */
+            text-decoration: underline;
+        }
+
+        /* Mobile Menu Hide */
+        @media (max-width: 768px) {
+            .nav-links.desktop { display: none;
+            }
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--ka-blue); /* Botão Vermelho */
+            color: white;
+            border: 1px solid var(--ka-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--ka-blue-hover);
+            text-decoration: none !important;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--ka-blue); /* Texto Vermelho */
+            border: 1px solid var(--ka-blue);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--ka-light-blue); /* Fundo amarelo pálido no hover */
+            text-decoration: none !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            color: var(--ka-dark-blue);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #444;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Khan Style Shape */
+        .pentagon-image {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+            background-image: url('https://images.unsplash.com/photo-1577896336496-d446eb049c69?q=80&w=800&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            /* Recorte pentagonal característico */
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Doodles decoration */
+        .doodle {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.8;
+        }
+        .doodle-1 { top: -20px; right: 20px; color: var(--ka-green); /* Amarelo */
+            font-size: 2rem; }
+        .doodle-2 { bottom: 0; left: 20px; color: var(--ka-blue); /* Vermelho */ font-size: 2rem;
+        }
+
+        /* --- Features / Tracks Section --- */
+        .section-light {
+            background-color: var(--ka-bg-light); /* Fundo amarelado suave */
+            padding: 60px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            color: var(--ka-dark-blue);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .grid-topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .topic-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            border-bottom: 4px solid var(--ka-blue); /* Borda vermelha no hover */
+        }
+
+        .topic-card i {
+            font-size: 2rem;
+            color: var(--ka-green); /* Ícones Amarelos */
+            margin-bottom: 12px;
+        }
+
+        .topic-card h3 {
+            font-size: 1.1rem;
+            color: var(--ka-dark-blue);
+        }
+
+        /* --- About Section (Value Prop) --- */
+        .value-prop {
+            padding: 80px 24px;
+            background: white;
+        }
+
+        .prop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .prop-item {
+            text-align: left;
+        }
+
+        .prop-item h3 {
+            font-size: 1.2rem;
+            color: var(--ka-dark-blue);
+            margin: 16px 0 8px 0;
+        }
+
+        .prop-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--ka-light-blue); /* Fundo pálido */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ka-blue); /* Ícone Vermelho */
+            font-size: 1.5rem;
+        }
+
+        /* --- Games Section --- */
+        .games-section {
+            background-color: var(--ka-dark-blue); /* Azul escuro */
+            color: white;
+            padding: 80px 24px;
+        }
+
+        .games-section h2 { color: white;
+        }
+        .games-section p { color: #ccc; max-width: 600px; margin: 0 auto 40px auto;
+            text-align: center;}
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background: white;
+            color: var(--ka-text);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-img {
+            height: 160px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .game-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            color: var(--ka-blue); /* Tag Vermelha */
+            margin-bottom: 8px;
+        }
+
+        /* --- Team / Partners --- */
+        .team-section {
+            padding: 80px 24px;
+            background-color: var(--ka-bg-light); 
+        }
+        
+        .partners-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            opacity: 0.8;
+            margin-top: 20px;
+        }
+        
+        .partner-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--ka-dark-blue);
+            border-bottom: 2px solid var(--ka-green); /* Detalhe amarelo */
+        }
+
+        /* --- CTA Footer --- */
+        .cta-footer {
+            background-color: var(--ka-green); /* Fundo Amarelo forte */
+            padding: 60px 24px;
+            text-align: center;
+        }
+        
+        .cta-footer h2 {
+            color: var(--ka-dark-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Main Footer --- */
+        footer {
+            background-color: var(--ka-dark-blue);
+            color: white;
+            padding: 60px 24px 20px;
+            border-top: 5px solid var(--ka-blue); /* Faixa vermelha no topo do footer */
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 20px;
+            font-weight: 900;
+            color: var(--ka-green); /* Títulos do footer em Amarelo */
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            color: #777;
+            font-size: 0.8rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-leaf"></i> EFE
+            </a>
+            
+            <nav class="nav-links desktop">
+                <a href="#sobre">Sobre o Projeto</a>
+                <a href="#temas">Temas</a>
+                <a href="#jogos">Jogos Educativos</a>
+                <a href="#equipe">Equipe</a>
+                <a href="#parcerias">Parcerias</a>
+            </nav>
+
+            <div class="cta-group">
+                <a href="#login" style="margin-right: 15px; font-weight: 700; color: var(--ka-dark-blue);">Entrar</a>
+                <a href="#inscrever" class="btn btn-primary">Inscreva sua Escola</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-image-container mobile-only" style="display:none;">
+        </div>
+
+        <div class="hero-text">
+            <div style="text-transform: uppercase; font-weight: 900; color: var(--ka-blue); margin-bottom: 10px; font-size: 0.9rem;">
+                Projeto de Extensão UFPE
+            </div>
+            <h1 class="hero-title">Educação Financeira para transformar realidades.</h1>
+            <p class="hero-subtitle">
+                Aprenda a lidar com dinheiro de forma criativa. Jogos, oficinas e visitas escolares para estudantes da rede pública.
+            </p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#temas" class="btn btn-primary">Começar a Aprender</a>
+                <a href="#jogos" class="btn btn-outline">Conhecer os Jogos</a>
+            </div>
+        </div>
+
+        <div class="hero-image-container">
+            <div class="doodle doodle-1"><i class="fas fa-star"></i></div>
+            <div class="pentagon-image"></div> 
+            <div class="doodle doodle-2"><i class="fas fa-shapes"></i></div>
+        </div>
+    </section>
+
+    <section class="section-light" id="temas">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que você quer aprender hoje?</h2>
+                <p>Navegue pelos temas abordados nas oficinas e jogos do EFE.</p>
+            </div>
+
+            <div class="grid-topics">
+                <div class="topic-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Orçamento Pessoal</h3>
+                </div>
+                <div class="topic-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Consumo Consciente</h3>
+                </div>
+                <div class="topic-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Juros e Investimentos</h3>
+                </div>
+                <div class="topic-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Empreendedorismo</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="value-prop" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <h2 style="text-align: left;">Por que o EFE funciona?</h2>
+            </div>
+            
+            <div class="prop-grid">
+                <div class="prop-item">
+                    <div class="prop-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Protagonismo Estudantil</h3>
+                    <p>Nossos extensionistas e estudantes criam juntos. O aprendizado é horizontal e focado na realidade dos jovens.</p>
+                </div>
+                <div class="prop-item">
+                    <div class="prop-icon"><i class="fas fa-gamepad"></i></div>
+                    <h3>Aprendizagem Lúdica</h3>
+                    <p>Esqueça as planilhas chatas. Usamos jogos de tabuleiro e digitais para ensinar conceitos complexos de forma divertida.</p>
+                </div>
+                <div class="prop-item">
+                    <div class="prop-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3>Impacto Social</h3>
+                    <p>Atuamos diretamente nas escolas públicas através do CECINE, Feira EFE e Efethon, democratizando o conhecimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="games-section" id="jogos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Nossos Jogos e Atividades</h2>
+                <p>Descubra as ferramentas desenvolvidas pela nossa equipe e parceiros.</p>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1611996575749-79a3a250f948?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="game-content">
+                        <div>
+                            <div class="tag">Jogo de Tabuleiro</div>
+                            <h3 style="margin-bottom: 10px; color: var(--ka-dark-blue);">A Jornada do Real</h3>
+                            <p style="font-size: 0.9rem; color: #555; text-align: left; margin: 0;">Um desafio estratégico sobre como gerir o primeiro salário.</p>
+                        </div>
+                        <a href="#" style="margin-top: 15px; color: var(--ka-blue); font-weight: 700;">Ver detalhes ></a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="game-content">
+                        <div>
+                            <div class="tag">Digital</div>
+                            <h3 style="margin-bottom: 10px; color: var(--ka-dark-blue);">Simulador de Investimentos</h3>
+                            <p style="font-size: 0.9rem; color: #555; text-align: left; margin: 0;">Aprenda na prática como funcionam os juros compostos.</p>
+                        </div>
+                        <a href="#" style="margin-top: 15px; color: var(--ka-blue); font-weight: 700;">Jogar agora ></a>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-img" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop');"></div>
+                    <div class="game-content">
+                        <div>
+                            <div class="tag">Dinâmica</div>
+                            <h3 style="margin-bottom: 10px; color: var(--ka-dark-blue);">Feira EFE</h3>
+                            <p style="font-size: 0.9rem; color: #555; text-align: left; margin: 0;">Uma simulação de mercado para testar habilidades de negociação.</p>
+                        </div>
+                        <a href="#" style="margin-top: 15px; color: var(--ka-blue); font-weight: 700;">Saiba mais ></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section" id="parcerias">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: var(--ka-dark-blue); margin-bottom: 30px;">Quem apoia essa ideia</h2>
+            <div class="partners-row">
+                <div class="partner-logo">UFPE</div>
+                <div class="partner-logo">CECINE</div>
+                <div class="partner-logo">PROEXC</div>
+                <div class="partner-logo">Escolas Estaduais</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-footer">
+        <div class="container">
+            <h2>Juntos podemos fazer a diferença.</h2>
+            <p style="max-width: 600px; margin: 0 auto 30px auto; color: var(--ka-dark-blue);">
+                Quer levar o projeto EFE para sua escola ou se tornar um parceiro?
+                Entre em contato e ajude a democratizar a educação financeira.
+            </p>
+            <a href="#" class="btn btn-primary" style="background-color: var(--ka-dark-blue); border-color: var(--ka-dark-blue);">Entrar em Contato</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EFE</h4>
+                <p style="font-size: 0.9rem; color: #ccc;">
+                    Nossa missão é oferecer educação financeira gratuita e de qualidade para escolas públicas.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Explorar</h4>
+                <ul>
+                    <li><a href="#">Sobre nós</a></li>
+                    <li><a href="#">Nossa Equipe</a></li>
+                    <li><a href="#">Jogos</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contribua</h4>
+                <ul>
+                    <li><a href="#">Seja um voluntário</a></li>
+                    <li><a href="#">Doe para o projeto</a></li>
+                    <li><a href="#">Área do Professor</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                    <li><a href="#">Fale Conosco</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Projeto EFE - UFPE. Feito com propósito.
+        </div>
+    </footer>
+
+</body>
+</html>
